@@ -640,122 +640,372 @@ document.addEventListener('DOMContentLoaded', function () {
         window.addEventListener('resize', resizeCanvas);
 
         // Define skill nodes with better colors and bigger sizes
+        // const skills = [
+        //     // 🟦 Frontend Skills – Blue Tones
+        //     {
+        //         name: 'HTML', level: 90, category: 'frontend',
+        //         color: '#4FC3F7', bgColor: '#0288D1', x: 0, y: 0, size: 35,
+        //         description: 'Semantic HTML5, accessibility focused markup'
+        //     },
+        //     {
+        //         name: 'CSS', level: 85, category: 'frontend',
+        //         color: '#29B6F6', bgColor: '#0277BD', x: 0, y: 0, size: 32,
+        //         description: 'Advanced styling, animations, and responsive design'
+        //     },
+        //     {
+        //         name: 'JavaScript', level: 80, category: 'frontend',
+        //         color: '#5C6BC0', bgColor: '#3949AB', x: 0, y: 0, size: 40,
+        //         description: 'ES6+, DOM manipulation, async programming'
+        //     },
+        //     {
+        //         name: 'React', level: 75, category: 'frontend',
+        //         color: '#42A5F5', bgColor: '#1E88E5', x: 0, y: 0, size: 38,
+        //         description: 'Component architecture, hooks, and state management'
+        //     },
+
+        //     // 🟩 Backend Skills – Green Shades
+        //     {
+        //         name: 'Node.js', level: 70, category: 'backend',
+        //         color: '#66BB6A', bgColor: '#388E3C', x: 0, y: 0, size: 36,
+        //         description: 'Server-side JavaScript, RESTful APIs'
+        //     },
+        //     {
+        //         name: 'Express', level: 65, category: 'backend',
+        //         color: '#9CCC65', bgColor: '#689F38', x: 0, y: 0, size: 32,
+        //         description: 'Web application framework for Node.js'
+        //     },
+        //     {
+        //         name: 'MongoDB', level: 65, category: 'backend',
+        //         color: '#26A69A', bgColor: '#00897B', x: 0, y: 0, size: 32,
+        //         description: 'NoSQL database integration and schema design'
+        //     },
+        //     {
+        //         name: 'Firebase', level: 65, category: 'backend',
+        //         color: '#26A69A', bgColor: '#00897B', x: 0, y: 0, size: 32,
+        //         description: 'Database integration and real-time data synchronization'
+        //     },
+
+        //     // 🟣 Tools – Purple
+        //     {
+        //         name: 'Git', level: 75, category: 'tools',
+        //         color: '#AB47BC', bgColor: '#8E24AA', x: 0, y: 0, size: 34,
+        //         description: 'Version control, branching strategies, collaborative workflows'
+        //     },
+        //     {
+        //         name: 'GitHub', level: 75, category: 'tools',
+        //         color: '#AB47BC', bgColor: '#8E24AA', x: 0, y: 0, size: 34,
+        //         description: 'Cloud-based Git repository hosting for open-source and collaborative projects'
+        //     },
+        //     {
+        //         name: 'GitLab', level: 75, category: 'tools',
+        //         color: '#AB47BC', bgColor: '#8E24AA', x: 0, y: 0, size: 34,
+        //         description: 'Git repository management with built-in CI/CD pipelines and DevOps features'
+        //     },
+
+        //     // 🔴 Language – Red/Pink Shades
+        //     {
+        //         name: 'JavaScript', level: 70, category: 'language',
+        //         color: '#EC407A', bgColor: '#D81B60', x: 0, y: 0, size: 32,
+        //         description: 'Programming language for web development and backend development'
+        //     },
+        //     // {
+        //     //     name: 'Python', level: 70, category: 'language',
+        //     //     color: '#EC407A', bgColor: '#D81B60', x: 0, y: 0, size: 32,
+        //     //     description: 'Programming language for web development and backend development'
+        //     // },
+
+        //     // 🧠 AI Tools – Bright and Futuristic
+        //     {
+        //         name: 'Copilot', level: 70, category: 'ai-tools',
+        //         color: '#FFE082', bgColor: '#FFC107', x: 0, y: 0, size: 32,
+        //         description: 'GitHub Copilot AI pair programmer integration'
+        //     },
+        //     {
+        //         name: 'ChatGPT', level: 85, category: 'ai-tools',
+        //         color: '#80DEEA', bgColor: '#26C6DA', x: 0, y: 0, size: 36,
+        //         description: 'AI assistant for code generation and debugging'
+        //     },
+        //     {
+        //         name: 'Cloud Opus 4', level: 60, category: 'ai-tools',
+        //         color: '#CE93D8', bgColor: '#9C27B0', x: 0, y: 0, size: 30,
+        //         description: 'OpenAI multimodal cloud model integration'
+        //     },
+        //     {
+        //         name: 'Cursor', level: 60, category: 'ai-tools',
+        //         color: '#CE93D8', bgColor: '#9C27B0', x: 0, y: 0, size: 30,
+        //         description: 'Cursor AI pair programmer integration'
+        //     },
+
+        //     // 🟠 Design – Warm Orange Tones
+        //     {
+        //         name: 'UI Design', level: 70, category: 'design',
+        //         color: '#FF7043', bgColor: '#F4511E', x: 0, y: 0, size: 32,
+        //         description: 'User interface prototyping and modern design principles'
+        //     },
+        //     {
+        //         name: 'Figma', level: 75, category: 'design',
+        //         color: '#FFAB91', bgColor: '#D84315', x: 0, y: 0, size: 34,
+        //         description: 'UI/UX design tool for wireframes and prototypes'
+        //     },
+        // ];
+
+
+        // // Define connections between related skills
+        // const connections = [
+        //     { source: 'HTML', target: 'CSS', strength: 0.9 },
+        //     { source: 'HTML', target: 'JavaScript', strength: 0.8 },
+        //     { source: 'CSS', target: 'JavaScript', strength: 0.8 },
+        //     { source: 'JavaScript', target: 'React', strength: 0.9 },
+        //     { source: 'JavaScript', target: 'Node.js', strength: 0.7 },
+        //     { source: 'Node.js', target: 'Express', strength: 0.9 },
+        //     { source: 'Express', target: 'MongoDB', strength: 0.8 },
+        //     { source: 'React', target: 'JavaScript', strength: 0.9 },
+        //     { source: 'React', target: 'UI Design', strength: 0.8 },
+        //     { source: 'Git', target: 'JavaScript', strength: 0.7 },
+        //     { source: 'Git', target: 'Node.js', strength: 0.6 },
+        //     { source: 'Git', target: 'React', strength: 0.5 },
+        //     { source: 'Java', target: 'Node.js', strength: 0.6 },
+        //     { source: 'Java', target: 'Express', strength: 0.5 },
+        //     { source: 'JavaScript', target: 'Git', strength: 0.6 },
+        //     { source: 'React', target: 'UI Design', strength: 0.7 },
+        //     { source: 'HTML', target: 'UI Design', strength: 0.6 },
+        //     { source: 'CSS', target: 'UI Design', strength: 0.8 },
+        //     { source: 'Copilot', target: 'JavaScript', strength: 0.7 },
+        //     { source: 'Copilot', target: 'React', strength: 0.6 },
+        //     { source: 'ChatGPT', target: 'JavaScript', strength: 0.8 },
+        //     { source: 'ChatGPT', target: 'Node.js', strength: 0.7 },
+        //     { source: 'Cloud Opus 4', target: 'JavaScript', strength: 0.6 },
+        //     { source: 'Cloud Opus 4', target: 'Node.js', strength: 0.5 },
+        //     { source: 'Figma', target: 'UI Design', strength: 0.9 }
+
+
+        // ];
         const skills = [
             // 🟦 Frontend Skills – Blue Tones
             {
-                name: 'HTML', level: 90, category: 'frontend',
-                color: '#4FC3F7', bgColor: '#0288D1', x: 0, y: 0, size: 35,
-                description: 'Semantic HTML5, accessibility focused markup'
+              name: 'HTML',
+              level: 90,
+              category: 'frontend',
+              color: '#4FC3F7',
+              bgColor: '#0288D1',
+              x: 0, y: 0, size: 35,
+              description: 'Semantic HTML5 with accessibility-focused markup and SEO-friendly structure',
             },
             {
-                name: 'CSS', level: 85, category: 'frontend',
-                color: '#29B6F6', bgColor: '#0277BD', x: 0, y: 0, size: 32,
-                description: 'Advanced styling, animations, and responsive design'
+              name: 'CSS',
+              level: 85,
+              category: 'frontend',
+              color: '#29B6F6',
+              bgColor: '#0277BD',
+              x: 0, y: 0, size: 32,
+              description: 'Advanced styling, responsive layouts, animations, and flex/grid systems',
             },
             {
-                name: 'JavaScript', level: 80, category: 'frontend',
-                color: '#5C6BC0', bgColor: '#3949AB', x: 0, y: 0, size: 40,
-                description: 'ES6+, DOM manipulation, async programming'
+              name: 'JavaScript',
+              level: 80,
+              category: 'frontend',
+              color: '#5C6BC0',
+              bgColor: '#3949AB',
+              x: 0, y: 0, size: 40,
+              description: 'Modern ES6+ features, DOM manipulation, async programming, and API integration',
             },
             {
-                name: 'React', level: 75, category: 'frontend',
-                color: '#42A5F5', bgColor: '#1E88E5', x: 0, y: 0, size: 38,
-                description: 'Component architecture, hooks, and state management'
+              name: 'React',
+              level: 75,
+              category: 'frontend',
+              color: '#42A5F5',
+              bgColor: '#1E88E5',
+              x: 0, y: 0, size: 38,
+              description: 'Component-based architecture, hooks, context, and efficient state management',
             },
-
+          
             // 🟩 Backend Skills – Green Shades
             {
-                name: 'Node.js', level: 70, category: 'backend',
-                color: '#66BB6A', bgColor: '#388E3C', x: 0, y: 0, size: 36,
-                description: 'Server-side JavaScript, RESTful APIs'
+              name: 'Node.js',
+              level: 70,
+              category: 'backend',
+              color: '#66BB6A',
+              bgColor: '#388E3C',
+              x: 0, y: 0, size: 36,
+              description: 'Server-side JavaScript for scalable RESTful APIs and microservices',
             },
             {
-                name: 'Express', level: 65, category: 'backend',
-                color: '#9CCC65', bgColor: '#689F38', x: 0, y: 0, size: 32,
-                description: 'Web application framework for Node.js'
+              name: 'Express',
+              level: 65,
+              category: 'backend',
+              color: '#9CCC65',
+              bgColor: '#689F38',
+              x: 0, y: 0, size: 32,
+              description: 'Minimalist Node.js framework for building web applications and APIs',
             },
             {
-                name: 'MongoDB', level: 65, category: 'backend',
-                color: '#26A69A', bgColor: '#00897B', x: 0, y: 0, size: 32,
-                description: 'NoSQL database integration and schema design'
+              name: 'MongoDB',
+              level: 65,
+              category: 'backend',
+              color: '#26A69A',
+              bgColor: '#00897B',
+              x: 0, y: 0, size: 32,
+              description: 'NoSQL database with schema design and efficient data modeling',
             },
-
+            {
+              name: 'Firebase',
+              level: 65,
+              category: 'backend',
+              color: '#26A69A',
+              bgColor: '#00897B',
+              x: 0, y: 0, size: 32,
+              description: 'Serverless backend for real-time data sync, hosting, and authentication',
+            },
+          
             // 🟣 Tools – Purple
             {
-                name: 'Git', level: 75, category: 'tools',
-                color: '#AB47BC', bgColor: '#8E24AA', x: 0, y: 0, size: 34,
-                description: 'Version control, branching strategies, collaborative workflows'
-            },
-
-            // 🔴 Language – Red/Pink Shades
-            {
-                name: 'Java', level: 70, category: 'language',
-                color: '#EC407A', bgColor: '#D81B60', x: 0, y: 0, size: 32,
-                description: 'Object-oriented programming and application development'
-            },
-
-            // 🧠 AI Tools – Bright and Futuristic
-            {
-                name: 'Copilot', level: 70, category: 'ai-tools',
-                color: '#FFE082', bgColor: '#FFC107', x: 0, y: 0, size: 32,
-                description: 'GitHub Copilot AI pair programmer integration'
+              name: 'Git',
+              level: 75,
+              category: 'tools',
+              color: '#AB47BC',
+              bgColor: '#8E24AA',
+              x: 0, y: 0, size: 34,
+              description: 'Version control system for branching strategies and team collaboration',
             },
             {
-                name: 'ChatGPT', level: 85, category: 'ai-tools',
-                color: '#80DEEA', bgColor: '#26C6DA', x: 0, y: 0, size: 36,
-                description: 'AI assistant for code generation and debugging'
+              name: 'GitHub',
+              level: 75,
+              category: 'tools',
+              color: '#AB47BC',
+              bgColor: '#8E24AA',
+              x: 0, y: 0, size: 34,
+              description: 'Cloud-based Git hosting for open-source and collaborative workflows',
             },
             {
-                name: 'Cloud Opus 4', level: 60, category: 'ai-tools',
-                color: '#CE93D8', bgColor: '#9C27B0', x: 0, y: 0, size: 30,
-                description: 'OpenAI multimodal cloud model integration'
+              name: 'GitLab',
+              level: 75,
+              category: 'tools',
+              color: '#AB47BC',
+              bgColor: '#8E24AA',
+              x: 0, y: 0, size: 34,
+              description: 'Git repository management with built-in CI/CD and DevOps pipelines',
             },
-
+          
+            // 🔴 Languages – Red Shades
+            {
+              name: 'JavaScript',
+              level: 70,
+              category: 'language',
+              color: '#EC407A',
+              bgColor: '#D81B60',
+              x: 0, y: 0, size: 32,
+              description: 'Core programming language for web development, frontend, and backend logic',
+            },
+          
+            // 🧠 AI Tools – Futuristic Shades
+            {
+              name: 'Copilot',
+              level: 70,
+              category: 'ai-tools',
+              color: '#FFE082',
+              bgColor: '#FFC107',
+              x: 0, y: 0, size: 32,
+              description: 'AI-powered pair programmer that assists with code suggestions and refactoring',
+            },
+            {
+              name: 'ChatGPT',
+              level: 85,
+              category: 'ai-tools',
+              color: '#80DEEA',
+              bgColor: '#26C6DA',
+              x: 0, y: 0, size: 36,
+              description: 'AI assistant for brainstorming, debugging, documentation, and code generation',
+            },
+            {
+              name: 'Cloud Opus 4',
+              level: 60,
+              category: 'ai-tools',
+              color: '#CE93D8',
+              bgColor: '#9C27B0',
+              x: 0, y: 0, size: 30,
+              description: 'OpenAI multimodal cloud model integration for code and creative tasks',
+            },
+            {
+              name: 'Cursor',
+              level: 60,
+              category: 'ai-tools',
+              color: '#CE93D8',
+              bgColor: '#9C27B0',
+              x: 0, y: 0, size: 30,
+              description: 'AI-enhanced IDE that assists with intelligent code completion and navigation',
+            },
+          
             // 🟠 Design – Warm Orange Tones
             {
-                name: 'UI Design', level: 70, category: 'design',
-                color: '#FF7043', bgColor: '#F4511E', x: 0, y: 0, size: 32,
-                description: 'User interface prototyping and modern design principles'
+              name: 'UI Design',
+              level: 70,
+              category: 'design',
+              color: '#FF7043',
+              bgColor: '#F4511E',
+              x: 0, y: 0, size: 32,
+              description: 'User interface prototyping, color systems, and modern design principles',
             },
             {
-                name: 'Figma', level: 75, category: 'design',
-                color: '#FFAB91', bgColor: '#D84315', x: 0, y: 0, size: 34,
-                description: 'UI/UX design tool for wireframes and prototypes'
+              name: 'Figma',
+              level: 75,
+              category: 'design',
+              color: '#FFAB91',
+              bgColor: '#D84315',
+              x: 0, y: 0, size: 34,
+              description: 'Collaborative UI/UX design tool for wireframes, prototypes, and handoff',
             },
-        ];
-
-
-        // Define connections between related skills
-        const connections = [
+          ];
+          
+          // ⚡ Connected Skill Network – Based on Workflow / Real Dependencies
+          const connections = [
+            // 🟦 Frontend Core
             { source: 'HTML', target: 'CSS', strength: 0.9 },
             { source: 'HTML', target: 'JavaScript', strength: 0.8 },
             { source: 'CSS', target: 'JavaScript', strength: 0.8 },
             { source: 'JavaScript', target: 'React', strength: 0.9 },
-            { source: 'JavaScript', target: 'Node.js', strength: 0.7 },
+            { source: 'React', target: 'UI Design', strength: 0.8 },
+            { source: 'Figma', target: 'UI Design', strength: 0.9 },
+            { source: 'CSS', target: 'UI Design', strength: 0.7 },
+            { source: 'HTML', target: 'UI Design', strength: 0.6 },
+          
+            // 🟩 Backend Relations
+            { source: 'React', target: 'Node.js', strength: 0.7 },
             { source: 'Node.js', target: 'Express', strength: 0.9 },
             { source: 'Express', target: 'MongoDB', strength: 0.8 },
-            { source: 'React', target: 'JavaScript', strength: 0.9 },
-            { source: 'React', target: 'UI Design', strength: 0.8 },
-            { source: 'Git', target: 'JavaScript', strength: 0.7 },
+            { source: 'Express', target: 'Firebase', strength: 0.6 },
+            { source: 'MongoDB', target: 'Firebase', strength: 0.5 },
+          
+            // 🔄 Frontend ↔ Backend Integration
+            { source: 'JavaScript', target: 'Node.js', strength: 0.8 },
+            { source: 'React', target: 'Express', strength: 0.7 },
+            { source: 'React', target: 'Firebase', strength: 0.7 },
+          
+            // 🟣 Tools
+            { source: 'Git', target: 'GitHub', strength: 0.9 },
+            { source: 'Git', target: 'GitLab', strength: 0.9 },
+            { source: 'GitHub', target: 'GitLab', strength: 0.8 },
+            { source: 'Git', target: 'React', strength: 0.6 },
             { source: 'Git', target: 'Node.js', strength: 0.6 },
-            { source: 'Git', target: 'React', strength: 0.5 },
-            { source: 'Java', target: 'Node.js', strength: 0.6 },
-            { source: 'Java', target: 'Express', strength: 0.5 },
-            { source: 'JavaScript', target: 'Git', strength: 0.6 },
-            { source: 'React', target: 'UI Design', strength: 0.7 },
-            { source: 'HTML', target: 'UI Design', strength: 0.6 },
-            { source: 'CSS', target: 'UI Design', strength: 0.8 },
-            { source: 'Copilot', target: 'JavaScript', strength: 0.7 },
-            { source: 'Copilot', target: 'React', strength: 0.6 },
-            { source: 'ChatGPT', target: 'JavaScript', strength: 0.8 },
-            { source: 'ChatGPT', target: 'Node.js', strength: 0.7 },
-            { source: 'Cloud Opus 4', target: 'JavaScript', strength: 0.6 },
+            { source: 'Git', target: 'JavaScript', strength: 0.7 },
+          
+            // 🤖 AI Tools Relations
+            { source: 'Copilot', target: 'JavaScript', strength: 0.8 },
+            { source: 'Copilot', target: 'React', strength: 0.7 },
+            { source: 'Cursor', target: 'React', strength: 0.7 },
+            { source: 'Cursor', target: 'Node.js', strength: 0.6 },
+            { source: 'ChatGPT', target: 'JavaScript', strength: 0.9 },
+            { source: 'ChatGPT', target: 'Node.js', strength: 0.8 },
+            { source: 'ChatGPT', target: 'Copilot', strength: 0.7 },
+            { source: 'Cloud Opus 4', target: 'ChatGPT', strength: 0.6 },
             { source: 'Cloud Opus 4', target: 'Node.js', strength: 0.5 },
-            { source: 'Figma', target: 'UI Design', strength: 0.9 }
-
-
-        ];
-
+          
+            // 🎨 Design ↔ Frontend Integration
+            { source: 'UI Design', target: 'React', strength: 0.8 },
+            { source: 'Figma', target: 'React', strength: 0.7 },
+            { source: 'UI Design', target: 'HTML', strength: 0.7 },
+            { source: 'UI Design', target: 'CSS', strength: 0.8 },
+          ];
+          
         // Physics simulation variables
         let simulation = {
             nodes: skills,
